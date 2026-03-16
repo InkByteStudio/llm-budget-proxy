@@ -1,0 +1,49 @@
+server:
+  port: 3000
+  host: "0.0.0.0"
+  adminKey: "${ADMIN_API_KEY}"
+
+provider:
+  name: openai
+  baseUrl: "https://api.openai.com"
+  apiKey: "${OPENAI_API_KEY}"
+
+rateLimits:
+  default:
+    rpm: 60
+    tpm: 100000
+  overrides: []
+
+budgets:
+  defaultDaily: 10.00
+  defaultMonthly: 100.00
+  alertThresholds:
+    - percent: 80
+      action: warn
+    - percent: 95
+      action: downgrade
+    - percent: 100
+      action: block
+
+modelDowngrade:
+  enabled: false
+  rules:
+    - from: "gpt-4o"
+      to: "gpt-4o-mini"
+    - from: "gpt-4-turbo"
+      to: "gpt-4o-mini"
+
+cache:
+  enabled: true
+  defaultTtlSeconds: 3600
+  maxEntries: 10000
+
+alerts:
+  webhookUrl: "${WEBHOOK_URL}"
+  events:
+    - budgetWarning
+    - budgetExceeded
+    - anomaly
+
+database:
+  path: "./data/llm-budget-proxy.db"

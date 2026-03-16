@@ -1,0 +1,20 @@
+services:
+  proxy:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - proxy-data:/app/data
+      - ./config:/app/config:ro
+    environment:
+      OPENAI_API_KEY: "${OPENAI_API_KEY}"
+      ADMIN_API_KEY: "${ADMIN_API_KEY:-admin-dev-key}"
+      WEBHOOK_URL: "${WEBHOOK_URL:-}"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  proxy-data:

@@ -1,0 +1,36 @@
+# Pricing manifest for OpenAI models
+# Update this file when OpenAI changes pricing
+# Prices are per 1,000 tokens in USD
+version: "2026-03-14"
+provider: openai
+models:
+  gpt-4o:
+    inputPer1k: 0.0025
+    outputPer1k: 0.01
+    cachedInputPer1k: 0.00125
+    maxOutputTokens: 16384
+  gpt-4o-mini:
+    inputPer1k: 0.00015
+    outputPer1k: 0.0006
+    cachedInputPer1k: 0.000075
+    maxOutputTokens: 16384
+  gpt-4-turbo:
+    inputPer1k: 0.01
+    outputPer1k: 0.03
+    cachedInputPer1k: 0.005
+    maxOutputTokens: 4096
+  gpt-3.5-turbo:
+    inputPer1k: 0.0005
+    outputPer1k: 0.0015
+    cachedInputPer1k: 0.00025
+    maxOutputTokens: 4096
+  o1:
+    inputPer1k: 0.015
+    outputPer1k: 0.06
+    cachedInputPer1k: 0.0075
+    maxOutputTokens: 100000
+  o3-mini:
+    inputPer1k: 0.0011
+    outputPer1k: 0.0044
+    cachedInputPer1k: 0.00055
+    maxOutputTokens: 100000
